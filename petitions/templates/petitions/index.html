@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Movie Petitions</h2>
+  <a href="{% url 'petitions.create' %}" class="btn btn-primary mb-3">New Petition</a>
+  <ul class="list-group">
+    {% for petition in template_data.petitions %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <strong>{{ petition.title }}</strong><br>
+          <small>{{ petition.description|truncatechars:100 }}</small><br>
+          <small>By {{ petition.created_by.username }} on {{ petition.created_at|date:"M d, Y" }}</small>
+        </div>
+        <div>
+          {% if petition.id %}
+            <a href="{% url 'petitions.vote' petition.id %}" class="btn btn-sm btn-outline-success">
+              Vote ({{ petition.votes.count }})
+            </a>
+        {% endif %}
+            Vote ({{ petition.votes.count }})
+          </a>
+        </div>
+      </li>
+    {% empty %}
+      <li class="list-group-item">No petitions yet. Be the first to create one!</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
